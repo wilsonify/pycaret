@@ -25,3 +25,8 @@ tutorials/logs.log
 /docs/build
 .idea/
 /pycaret/tests/mlruns/
+/pycaret/examples/mlruns/
+
+/examples/artifacts/
+/examples/mlruns/
+/pycaret/tests/mlruns/
