@@ -1,12 +1,8 @@
-import os, sys
-
-sys.path.insert(0, os.path.abspath(".."))
-
 import pandas as pd
-import pytest
+
 import pycaret.classification
 import pycaret.datasets
-from pycaret.internal.utils import can_early_stop
+from pycaret.utils.generic import can_early_stop
 
 
 def test():
@@ -20,7 +16,7 @@ def test():
         target="Purchase",
         train_size=0.99,
         fold=2,
-        silent=True,
+        verbose=False,
         html=False,
         session_id=123,
         n_jobs=1,
