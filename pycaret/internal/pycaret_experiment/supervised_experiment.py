@@ -792,14 +792,15 @@ class _SupervisedExperiment(_TabularExperiment):
                 try:
                     model, model_fit_time = self._create_model(**create_model_args)
                     model_results = self.pull(pop=True)
-                    assert (
+                    if not (
                         np.sum(
                             model_results.drop(
                                 results_columns_to_ignore, axis=1, errors="ignore"
                             ).iloc[0]
                         )
                         != 0.0
-                    )
+                    ):
+                        raise ValueError("model results are all 0.0")
                 except Exception:
                     self.logger.warning(
                         f"create_model() for {model} raised an exception or returned all 0.0, trying without fit_kwargs:"
@@ -808,14 +809,15 @@ class _SupervisedExperiment(_TabularExperiment):
                     try:
                         model, model_fit_time = self._create_model(**create_model_args)
                         model_results = self.pull(pop=True)
-                        assert (
+                        if not (
                             np.sum(
                                 model_results.drop(
                                     results_columns_to_ignore, axis=1, errors="ignore"
                                 ).iloc[0]
                             )
                             != 0.0
-                        )
+                        ):
+                            raise ValueError("model results are all 0.0")
                     except Exception:
                         self.logger.error(
                             f"create_model() for {model} raised an exception or returned all 0.0:"
@@ -943,7 +945,7 @@ class _SupervisedExperiment(_TabularExperiment):
                                 **create_model_args
                             )
                             sorted_models.append(model)
-                            assert (
+                            if not (
                                 np.sum(
                                     model_results.drop(
                                         results_columns_to_ignore,
@@ -952,7 +954,8 @@ class _SupervisedExperiment(_TabularExperiment):
                                     ).iloc[0]
                                 )
                                 != 0.0
-                            )
+                            ):
+                                raise ValueError("model results are all 0.0")
                         except Exception:
                             self.logger.error(
                                 f"create_model() for {model} raised an exception or returned all 0.0:"
@@ -4104,7 +4107,8 @@ class _SupervisedExperiment(_TabularExperiment):
             self.logger.info("Compiling shap values")
             shap_values = explainer.shap_values(test_X)
             try:
-                assert len(shap_values) == 2
+                if len(shap_values) != 2:
+                    raise ValueError("Expected two SHAP value arrays")
                 shap_plot = shap.summary_plot(
                     shap_values[1], test_X, show=show, **kwargs
                 )

@@ -103,8 +103,6 @@ def test_multiclass(iris_dataframe, return_train_score):
     seed = pycaret.classification.get_config("seed")
     assert seed == 124
 
-    assert 1 == 1
-
 
 def test_multiclass_predict_on_unseen(iris_dataframe):
     exp = pycaret.classification.ClassificationExperiment()

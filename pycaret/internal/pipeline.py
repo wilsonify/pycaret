@@ -491,7 +491,8 @@ def add_estimator_to_pipeline(pipeline: Pipeline, estimator, name="actual_estima
         [description], by default "actual_estimator"
     """
     try:
-        assert hasattr(pipeline._final_estimator, "predict")
+        if not hasattr(pipeline._final_estimator, "predict"):
+            raise AttributeError("final estimator cannot predict")
         pipeline.replace_final_estimator(estimator, name=name)
     except Exception:
         pipeline.steps.append((name, estimator))

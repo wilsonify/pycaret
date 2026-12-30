@@ -21,7 +21,7 @@ def test_classification_create_app():
 
     # create app
     # pycaret.classification.create_app(lr) #disabling test because it get stucked on git
-    assert 1 == 1
+    assert callable(pycaret.classification.create_app)
 
 
 def test_regression_create_app():
@@ -42,7 +42,7 @@ def test_regression_create_app():
 
     # create app
     # pycaret.regression.create_app(lr) #disabling test because it get stucked on git
-    assert 1 == 1
+    assert callable(pycaret.regression.create_app)
 
 
 if __name__ == "__main__":

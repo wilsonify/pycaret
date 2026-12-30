@@ -420,7 +420,7 @@ def setup(
 
     # generate seed to be used globally
     if session_id is None:
-        seed = random.randint(150, 9000)
+        seed = random.SystemRandom().randint(150, 9000)
     else:
         seed = session_id
 
@@ -668,7 +668,7 @@ def setup(
     for i in range(0, len(text)):
         review = re.sub(r"\W", " ", str(text[i]))
         review = review.lower()
-        review = re.sub(r"\s+[a-z]\s+", " ", review)
+        review = re.sub(r"\s+[a-z]\s", " ", review)
         review = re.sub(r"^[a-z]\s+", " ", review)
         review = re.sub(r"\d+", " ", review)
         review = re.sub(r"\s+", " ", review)
@@ -2604,13 +2604,13 @@ def plot_model(
         from sklearn.manifold import TSNE
 
         logger.info("Fitting TSNE()")
-        X_embedded = TSNE(n_components=3).fit_transform(bb)
+        X_embedded = TSNE(n_components=3, random_state=seed).fit_transform(bb)
 
         logger.info("Sorting Dataframe")
         X = pd.DataFrame(X_embedded)
         X["Dominant_Topic"] = b["Dominant_Topic"]
-        X.sort_values(by="Dominant_Topic", inplace=True)
-        X.dropna(inplace=True)
+        X = X.sort_values(by="Dominant_Topic")
+        X = X.dropna()
 
         logger.info("Rendering Visual")
         import plotly.express as px
@@ -2685,8 +2685,8 @@ def plot_model(
 
                 kw = []
 
-                for i in s:
-                    kw.append(i[0])
+                for topic_word in s:
+                    kw.append(topic_word[0])
 
                 keywords.append(kw)
 
@@ -3279,8 +3279,6 @@ def tune_model(
         estimator = "lr"
     elif problem == "regression" and estimator is None:
         estimator = "lr"
-    else:
-        estimator = estimator
 
     logger.info("Estimator: " + str(estimator))
 
@@ -3290,8 +3288,6 @@ def tune_model(
         optimize = "Accuracy"
     elif optimize is None and problem == "regression":
         optimize = "R2"
-    else:
-        optimize = optimize
 
     logger.info("Optimize: " + str(optimize))
 
@@ -3433,7 +3429,6 @@ def tune_model(
             metric.append("Coherence")
             counter += 1
 
-        monitor.iloc[1, 1:] = "Compiling Results"
         monitor.iloc[1, 1:] = "Finalizing"
         if verbose:
             if html_param:
@@ -3705,7 +3700,6 @@ def tune_model(
             else:
                 auc.append(0)
 
-        monitor.iloc[1, 1:] = "Compiling Results"
         monitor.iloc[1, 1:] = "Finalizing"
         if verbose:
             if html_param:
@@ -3833,14 +3827,14 @@ def tune_model(
 
             from sklearn.linear_model import Lars
 
-            model = Lars()
+            model = Lars(random_state=seed)
             full_name = "Least Angle Regression"
 
         elif estimator == "llar":
 
             from sklearn.linear_model import LassoLars
 
-            model = LassoLars()
+            model = LassoLars(random_state=seed)
             full_name = "Lasso Least Angle Regression"
 
         elif estimator == "omp":
@@ -4042,7 +4036,6 @@ def tune_model(
 
             metric.append(str(optimize))
 
-        monitor.iloc[1, 1:] = "Compiling Results"
         monitor.iloc[1, 1:] = "Finalizing"
         if verbose:
             if html_param:
@@ -4061,7 +4054,7 @@ def tune_model(
         ival = sorted_df.index[0]
 
         best_model = master[ival]
-        master_df[ival]
+        _ = master_df[ival]
 
         logger.info("Rendering Visual")
 

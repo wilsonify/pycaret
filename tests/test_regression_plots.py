@@ -45,7 +45,7 @@ def test_plot():
                 model, plot=plot, X_new_sample=data.drop("medv", axis=1).iloc[:10]
             )
 
-    assert 1 == 1
+    assert len(models) > 0
 
 
 if __name__ == "__main__":

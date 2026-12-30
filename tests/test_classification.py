@@ -112,8 +112,6 @@ def test_classification(juice_dataframe, return_train_score):
     seed = pycaret.classification.get_config("seed")
     assert seed == 124
 
-    assert 1 == 1
-
 
 def test_classification_predict_on_unseen(juice_dataframe):
     exp = pycaret.classification.ClassificationExperiment()

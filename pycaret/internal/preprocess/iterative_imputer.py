@@ -287,7 +287,7 @@ class IterativeImputer(SklearnIterativeImputer):
         if self.cat_estimator is None:
             from sklearn.ensemble import RandomForestClassifier
 
-            self._cat_estimator = RandomForestClassifier()
+            self._cat_estimator = RandomForestClassifier(random_state=0)
         else:
             self._cat_estimator = clone(self.cat_estimator)
 
@@ -481,7 +481,7 @@ class IterativeImputer(SklearnIterativeImputer):
                 # some classifiers raise exceptions if there is only one
                 # target value
                 if is_categorical_feat and len(np.unique(y_train)) == 1:
-                    estimator = DummyClassifier(strategy="most_frequent")
+                    estimator = DummyClassifier(strategy="most_frequent", random_state=0)
                     estimator.fit(X_train, y_train)
                 else:
                     raise

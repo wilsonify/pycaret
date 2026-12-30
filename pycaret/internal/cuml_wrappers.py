@@ -249,7 +249,10 @@ if _check_soft_dependencies("cuml", extra=None, severity="warning"):
                 verbose=verbose,
             )
             self.n_jobs = 1
+
+        def fit(self, X, y):
             self.n_iter_ = None
+            return super().fit(X, y)
 
         def set_params(self, **params):
             """
@@ -373,8 +376,6 @@ if _check_soft_dependencies("cuml", extra=None, severity="warning"):
                 verbose=verbose,
             )
 
-            self.n_iter_ = None
-
         def fit(self, X, y):
             """Fit Ridge classifier model.
 
@@ -398,6 +399,7 @@ if _check_soft_dependencies("cuml", extra=None, severity="warning"):
             self : object
                 Instance of the estimator.
             """
+            self.n_iter_ = None
             X, y = self._validate_data(
                 X, y, accept_sparse=False, multi_output=True, y_numeric=False
             )

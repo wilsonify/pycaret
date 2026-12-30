@@ -114,8 +114,6 @@ def test_regression(boston_dataframe, return_train_score):
     seed = pycaret.regression.get_config("seed")
     assert seed == 124
 
-    assert 1 == 1
-
 
 def test_regression_predict_on_unseen(boston_dataframe):
     exp = pycaret.regression.RegressionExperiment()

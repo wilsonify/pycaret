@@ -2,10 +2,13 @@ FROM python:3.7-slim
 
 WORKDIR /app
 
-ADD . /app
+COPY . /app
 
-RUN apt-get update && apt-get install -y libgomp1
+RUN apt-get update && apt-get install -y --no-install-recommends libgomp1
 
-RUN pip install --trusted-host pypi.python.org -r requirements.txt
+RUN pip install --only-binary :all: --trusted-host pypi.python.org -r requirements.txt
 
-CMD pytest
+RUN useradd --create-home appuser && chown -R appuser /app
+USER appuser
+
+CMD ["pytest"]

@@ -21,7 +21,7 @@ def test_classification_create_api():
 
     # create api
     pycaret.classification.create_api(lr, "blood_api")
-    assert 1 == 1
+    assert lr is not None
 
 
 def test_regression_create_api():
@@ -42,7 +42,7 @@ def test_regression_create_api():
 
     # create api
     pycaret.regression.create_api(lr, "boston_api")
-    assert 1 == 1
+    assert lr is not None
 
 
 if __name__ == "__main__":

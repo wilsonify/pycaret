@@ -23,4 +23,4 @@ def test_overflow():
     tune_model(xgboost)
     lightgbm = create_model("lightgbm")
     tune_model(lightgbm)
-    assert 1 == 1
+    assert all(m is not None for m in (gbr, xgboost, lightgbm))

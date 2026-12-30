@@ -1,4 +1,4 @@
-# import pycaret.classification
+import pycaret.classification
 # import pycaret.datasets
 
 # 18/12/2021 issues with test hence commenting out.
@@ -23,7 +23,7 @@ def test_classification_dashboard():
     # run dashboard
     # pycaret.classification.dashboard(lr, display_format="dash")
 
-    assert 1 == 1
+    assert callable(pycaret.classification.dashboard)
 
 
 if __name__ == "__main__":

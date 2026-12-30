@@ -45,8 +45,6 @@ def test_arules():
     assert row == 141
     assert col == 9
 
-    assert 1 == 1
-
 
 if __name__ == "__main__":
     test_arules()

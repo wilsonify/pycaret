@@ -214,7 +214,7 @@ def coverage(y_true, y_pred, lower: pd.Series, upper: pd.Series):
 
     combined = pd.concat([y_true, lower, upper], axis=1)
     combined.columns = ["y_true", "lower", "upper"]
-    combined.dropna(subset=["y_true"], inplace=True)
+    combined = combined.dropna(subset=["y_true"])
 
     # Override lower and upper to only those indices that match y_true indices
     lower = combined["lower"]

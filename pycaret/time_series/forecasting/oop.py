@@ -1082,7 +1082,7 @@ class TSForecastingExperiment(_SupervisedExperiment, TSForecastingPreprocessor):
         percent_white_noise = sum(wn_values) / len(wn_values)
         if percent_white_noise == 0:
             self.white_noise = "No"
-        elif percent_white_noise == 1.00:
+        elif abs(percent_white_noise - 1.0) < 1e-9:
             self.white_noise = "Yes"
         else:
             self.white_noise = "Maybe"

@@ -174,8 +174,6 @@ def test_utils():
     with pytest.raises(ValueError, match="Couldn't find metric"):
         check_metric(actual, prediction, "INEXISTENTMETRIC")
 
-    assert 1 == 1
-
 
 if __name__ == "__main__":
     test_utils()

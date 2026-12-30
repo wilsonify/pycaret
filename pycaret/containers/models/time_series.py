@@ -1085,14 +1085,9 @@ class ThetaContainer(TimeSeriesContainer):
         # TODO; Update after Bug is fixed in sktime
         # https://github.com/alan-turing-institute/sktime/issues/692
         # ThetaForecaster does not work with "initial_level" different from None
-        if self.seasonality_present:
-            tune_distributions = {
-                # "initial_level": UniformDistribution(lower=0, upper=1),  # ValueError: initialization method is estimated but initial_level has been set.
-            }
-        else:
-            tune_distributions = {
-                # "initial_level": UniformDistribution(lower=0, upper=1),  # ValueError: initialization method is estimated but initial_level has been set.
-            }
+        tune_distributions = {
+            # "initial_level": UniformDistribution(lower=0, upper=1),  # ValueError: initialization method is estimated but initial_level has been set.
+        }
         return tune_distributions
 
 

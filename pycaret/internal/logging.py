@@ -82,7 +82,8 @@ class DummyLogger(logging.Logger):
 
 def get_logger() -> logging.Logger:
     try:
-        assert bool(LOGGER)
+        if not LOGGER:
+            raise ValueError("Logger is not initialized")
         return LOGGER
     except Exception:
         return create_logger(True)

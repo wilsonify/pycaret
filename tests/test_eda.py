@@ -22,4 +22,4 @@ def test_eda():
     pycaret.classification.eda(display_format="svg")
 
     # assert
-    assert 1 == 1
+    assert callable(pycaret.classification.eda)

@@ -195,7 +195,8 @@ def detect_backend(
 
         try:
             ipython = get_ipython()
-            assert ipython
+            if not ipython:
+                raise ValueError("IPython is not available")
             class_name = str(ipython.__class__)
             is_notebook = True if "Terminal" not in class_name else False
         except Exception:

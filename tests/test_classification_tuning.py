@@ -114,7 +114,7 @@ def test_classification_tuning():
                 early_stopping=True,
             )
 
-    assert 1 == 1
+    assert len(models) > 0
 
 
 if __name__ == "__main__":

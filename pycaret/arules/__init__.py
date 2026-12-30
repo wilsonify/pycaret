@@ -90,7 +90,7 @@ def setup(data, transaction_id, item_id, ignore_items=None, session_id=None):
 
     # generate seed to be used globally
     if session_id is None:
-        seed = random.randint(150, 9000)
+        seed = random.SystemRandom().randint(150, 9000)
     else:
         seed = session_id
 

@@ -69,8 +69,6 @@ def test_nlp(kiva_dataframe):
     seed = pycaret.nlp.get_config("seed")
     assert seed == 124
 
-    assert 1 == 1
-
 
 class TestNLPExperimentCustomTags:
     def test_nlp_setup_fails_with_experiment_custom_tags(self, kiva_dataframe):

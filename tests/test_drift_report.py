@@ -19,5 +19,5 @@ def test_drift_report():
     lr = pycaret.classification.create_model("lr")
 
     # generate drift report
-    pycaret.classification.predict_model(lr, drift_report=True)
-    assert 1 == 1
+    predictions = pycaret.classification.predict_model(lr, drift_report=True)
+    assert predictions is not None

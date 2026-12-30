@@ -771,7 +771,7 @@ class Preprocessor:
 
         check_features_exist(bin_numeric_features, self.X)
         binning_estimator = TransformerWrapper(
-            transformer=KBinsDiscretizer(encode="ordinal", strategy="kmeans"),
+            transformer=KBinsDiscretizer(encode="ordinal", strategy="kmeans", random_state=0),
             include=bin_numeric_features,
         )
 
@@ -893,8 +893,8 @@ class Preprocessor:
         self.logger.info("Set up PCA.")
 
         pca_dict = {
-            "linear": PCA(n_components=pca_components),
-            "kernel": KernelPCA(n_components=pca_components, kernel="rbf"),
+            "linear": PCA(n_components=pca_components, random_state=0),
+            "kernel": KernelPCA(n_components=pca_components, kernel="rbf", random_state=0),
             "incremental": IncrementalPCA(n_components=pca_components),
         }
         if pca_method in pca_dict:
