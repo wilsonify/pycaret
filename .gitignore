@@ -23,6 +23,7 @@ examples/logs.log
 .log
 tutorials/logs.log
 /docs/build
+/docs/_build
 .idea/
 *.log
 trained_models/
